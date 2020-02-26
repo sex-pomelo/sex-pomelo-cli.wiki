@@ -1,24 +1,24 @@
 # Commands list  
 
-- [use](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#use)  
-- [quit](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#quit)  
-- [kill](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#kill)  
-- [exec](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#exec)  
-- [get](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#get)  
-- [set](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#set)  
-- [add](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#add)  
-- [stop](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#stop)  
-- [show](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#show)  
-- [enable](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#enable)  
-- [disable](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#disable)  
-- [addCron](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#addCron)
-- [removeCron](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#removeCron)
-- [blacklist](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#blacklist)
-- [run](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#run)
-- [execStr](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#execStr)
-- [systemInfo](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#systemInfo)
-- [nodeInfo](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#nodeInfo)
-- [monitorLog](https://github.com/NetEase/pomelo-cli/wiki/pomelo-cli-man-page#monitorLog)
+- [use](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#use)  
+- [quit](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#quit)  
+- [kill](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#kill)  
+- [exec](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#exec)  
+- [get](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#get)  
+- [set](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#set)  
+- [add](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#add)  
+- [stop](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#stop)  
+- [show](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#show)  
+- [enable](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#enable)  
+- [disable](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#disable)  
+- [addCron](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#addCron)
+- [removeCron](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#removeCron)
+- [blacklist](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#blacklist)
+- [run](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#run)
+- [execStr](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#execStr)
+- [systemInfo](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#systemInfo)
+- [nodeInfo](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#nodeInfo)
+- [monitorLog](https://github.com/sex-pomelo/sex-pomelo-cli/wiki/sex-pomelo-cli-man-page#monitorLog)
 
 # Use
 use another server. takes serverId|all as argument  
@@ -130,27 +130,59 @@ example: disable module systemInfo
 example: disable app systemMonitor  
 ```
 
-# Dump
-make a dump of the V8 heap and cpu for later inspection  
-dump cpu|memory {filepath} [times] [--force]  
-times is the number of cpu dump costs in seconds  
-```
-example: dump cpu /home/xxx/test 5  
-example: dump memory /home/xxx/test  
-```
-**note**: you can add --force to write dump file if file existed  
-```
-example: dump cpu /home/xxx/test 5 --force  
-example: dump memory /home/xxx/test --force  
-```
-### Inspecting the snapshot  
+# addCron
+add cron for server'
+addCron args are key=value from crons.json config files
 
-Open [Google Chrome](https://www.google.com/intl/en/chrome/browser/) and press F12 to open the developer toolbar.  
+```
+example: addCron id=8 serverId=chat-server-1 'time=0 30 10 * * *' action=chatCron.send
+example: addCron id=8 serverType=chat 'time=0 30 10 * * *' action=chatCron.send
+```
 
-Go to the `Profiles` tab, right-click in the tab pane and select
-`Load profile...`.
 
-Select the dump file and click `Open`.  You can now inspect the heap snapshot
-at your leisure.
+# removeCron
+remove cron for server',
+```
+example: removeCron id=8 serverId=chat-server-1
+example: removeCron id=8 serverType=chat
+```
 
-for more infos about dump you can visit [ndump](https://github.com/piaohai/ndump)  
+# blacklist
+add blacklist for frontend server
+```
+example: blacklist 192.168.10.120 192.168.18.60
+example: blacklist \b(([01]?\d?\d|2[0-4]\d|25[0-5])\.){3}([01]?\d?\d|2[0-4]\d|25[0-5])\b
+```
+
+# run
+run script in server
+```
+example: run app.get("sessionService").getSessionsCount()
+example: run app.isMaster()
+```	
+	
+# execStr
+
+execStr script string
+```
+example: execStr "var cpus = os.cpus();result = util.inspect(cpus,true,null);"
+```
+
+# systemInfo
+get systemInfo
+```
+example: systemInfo
+```
+
+# nodeInfo
+get nodeInfo
+```
+example: nodeInfo
+```
+
+# monitorLog
+get monitor Log
+```
+example: monitorLog <logfile prefix> <get line number>
+example: monitorLog pomelo 100
+```
